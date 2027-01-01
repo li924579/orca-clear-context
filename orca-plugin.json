@@ -1,0 +1,28 @@
+{
+  "manifestVersion": 2,
+  "id": "clear-context",
+  "publisher": "li924579",
+  "name": "一键清空上下文",
+  "icon": "icon.png",
+  "version": "0.2.2",
+  "author": { "name": "li924579" },
+  "license": "MIT",
+  "repository": "https://github.com/li924579/orca-clear-context",
+  "homepage": "https://github.com/li924579/orca-clear-context",
+  "description": "清除当前空闲原生聊天框的所有草稿、引用和待发附件，再执行 /clear。仅适用于 Windows。",
+  "execution": "trusted-worker",
+  "engines": { "orca": ">=1.4.329" },
+  "main": "src/main.ts",
+  "capabilities": [],
+  "contributes": {
+    "commands": [
+      { "id": "clearContext", "title": "清空上下文", "when": "workspace" }
+    ],
+    "statusBarItems": [
+      {
+        "id": "clear",
+        "text": ""
+      }
+    ]
+  }
+}

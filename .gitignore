@@ -1,0 +1,29 @@
+# Local Orca typings, previews and design notes
+.orca/
+/Orca-一键清空上下文-技术方案.md
+
+# Dependencies and generated files
+node_modules/
+*.tsbuildinfo
+coverage/
+.cache/
+
+# Private settings and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+
+# Editor, OS and temporary files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.log
+*.tmp
+*.bak
+*.swp
+*~
