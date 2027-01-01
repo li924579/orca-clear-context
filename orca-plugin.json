@@ -1,10 +1,9 @@
 {
   "manifestVersion": 2,
   "id": "clear-context",
-  "publisher": "li924579",
   "name": "一键清空上下文",
   "icon": "icon.png",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "author": { "name": "li924579" },
   "license": "MIT",
   "repository": "https://github.com/li924579/orca-clear-context",
