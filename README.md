@@ -29,7 +29,9 @@ The plugin selects and clears the editor even when it only shows a suggested fol
 
 ### Compatibility and troubleshooting
 
-The button and status messages are in Chinese. The interface was tested with Codex on Orca 1.4.329 in Simplified Chinese. The plugin also recognizes Gemini and Antigravity labels. End-to-end clearing with those agents is unverified. The agent must offer a matching native `/clear` command.
+The button and status messages are in Chinese. [Version 0.2.4](CHANGELOG.md) fixes a missing button in Grok chats. If you use Grok and still have 0.2.3 installed, upgrade to 0.2.4 or later.
+
+We tested draft removal and `/clear` in **Grok and Codex** chats with Orca’s Simplified Chinese interface. Other agents, including Gemini and Antigravity, need a recognizable model selector and a matching native `/clear` command. End-to-end clearing with those agents is unverified.
 
 | What you see | What to do |
 | --- | --- |

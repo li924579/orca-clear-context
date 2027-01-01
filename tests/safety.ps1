@@ -47,8 +47,24 @@ $target = @{
     Tab = 'tab-a'; Chat = 'chat'; Composer = 'composer'
     Edit = @{ Current = @{ IsEnabled = $true; IsKeyboardFocusable = $true } }
 }
-$send = @{ Current = @{ Name = '发送'; IsEnabled = $false } }
-$buttons = @(@{ Current = @{ Name = '附加文件' } }, @{ Current = @{ Name = 'Model, Codex' } }, $send)
+function New-TestButton($Name, $ClassName, $X, $Width, $Expandable) {
+    $button = [pscustomobject]@{ Expandable = $Expandable; Current = @{
+        Name = $Name; IsEnabled = $true; ClassName = $ClassName
+        BoundingRectangle = [Windows.Rect]::new($X,1115,$Width,27)
+    }}
+    $button | Add-Member ScriptMethod GetCurrentPropertyValue { return $this.Expandable }
+    return $button
+}
+$send = New-TestButton '发送' 'size-8' 1782 36 $false
+$send.Current.IsEnabled = $false
+$model = New-TestButton 'Model, Codex' 'h-6 gap-1 text-xs max-w-72' 1573 156 $true
+$buttons = @(
+    New-TestButton '附加文件' 'size-8' 1026 36 $false
+    $model
+    New-TestButton '权限' 'gap-2 size-7' 1064 31 $true
+    New-TestButton '上下文' 'size-7' 1731 32 $true
+    $send
+)
 $attachments = [pscustomobject]@{ Items = @() }
 $attachments | Add-Member ScriptMethod FindAll { return ,$this.Items }
 $state = 'empty'
@@ -108,6 +124,17 @@ $buttons[1].Current.Name = 'Gemini Neon Med, Antigravity'
 Assert-Guard prepare ok
 $buttons[1].Current.Name = 'Model, Gemini CLI'
 Assert-Guard completed ok
-$buttons[1].Current.Name = 'Other agent'
+foreach ($label in 'Grok 4.7 High, Grok','Claude','Other agent') {
+    $model.Current.Name = $label
+    Assert-Guard prepare ok
+    Assert-Guard completed ok
+}
+$model.Current.Name = 'Model, Codex'
+$model.Expandable = $false
 Assert-Guard prepare unsupportedChat
+$model.Expandable = $true
+$model.Current.BoundingRectangle = [Windows.Rect]::new(1573,1158,156,27)
+Assert-Guard prepare unsupportedChat
+$model.Current.BoundingRectangle = [Windows.Rect]::new(1573,1115,156,27)
+$buttons += New-TestButton 'Duplicate' 'text-xs max-w-72' 1300 100 $true
 Assert-Guard completed unsupportedChat

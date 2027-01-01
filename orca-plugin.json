@@ -3,7 +3,7 @@
   "id": "clear-context",
   "name": "一键清空上下文",
   "icon": "icon.png",
-  "version": "0.2.3",
+  "version": "0.2.4",
   "author": { "name": "li924579" },
   "license": "MIT",
   "repository": "https://github.com/li924579/orca-clear-context",

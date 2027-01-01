@@ -197,13 +197,10 @@ function Get-Placement {
 
     $area = $target.Composer.Current.BoundingRectangle
     $send = $actions[0].Current.BoundingRectangle
-    $models = @($buttons | Where-Object {
-        (Test-ChatModel $_.Current.Name) -and $_.Current.BoundingRectangle.IntersectsWith(
-            [Windows.Rect]::new($area.Left, $send.Top, $area.Width, $send.Height))
-    })
-    if ($models.Count -ne 1) { return }
+    $model = Find-ModelSelector $buttons $actions[0]
+    if (!$model) { return }
     $bounds = @($target.Composer.FindAll('Children', $any) | ForEach-Object { $_.Current.BoundingRectangle })
-    $slot = Find-ButtonSlot $area $send $models[0].Current.BoundingRectangle $bounds
+    $slot = Find-ButtonSlot $area $send $model.Current.BoundingRectangle $bounds
     if (!$slot) { return }
     Assert-Window
     $slot.Window = $window

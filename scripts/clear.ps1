@@ -121,8 +121,20 @@ function Get-ContentState($Edit) {
     return 'other'
 }
 
-function Test-ChatModel($Name) {
-    return $Name -match '(, (Codex|Gemini( CLI)?|Antigravity( CLI)?)$|^Gemini\b)'
+function Find-ModelSelector($Buttons, $Action) {
+    # The permissions and usage controls can expand too. Only the model
+    # selector is a compact text dropdown on the send/stop row.
+    $row = $Action.Current.BoundingRectangle
+    $matchesInRow = @($Buttons | Where-Object {
+        $state = $_.Current
+        $box = $state.BoundingRectangle
+        $center = $box.Top + $box.Height / 2
+        $box.Right -le $row.Left -and $center -ge $row.Top -and $center -le $row.Bottom -and
+            $state.ClassName -match '(?:^|\s)text-xs(?:\s|$)' -and
+            $state.ClassName -match '(?:^|\s)max-w-\S+' -and
+            $_.GetCurrentPropertyValue($UI::IsExpandCollapsePatternAvailableProperty)
+    })
+    if ($matchesInRow.Count -eq 1) { return $matchesInRow[0] }
 }
 
 function Get-ReadyButton($Expected) {
@@ -134,10 +146,10 @@ function Get-ReadyButton($Expected) {
     $names = @($buttons | ForEach-Object { $_.Current.Name })
     if ($names -match '^(停止智能体|Stop agent|Stop generating|停止生成|Queue|排队)') { throw 'busy' }
     if (!$target.Edit.Current.IsEnabled -or !$target.Edit.Current.IsKeyboardFocusable) { throw 'busy' }
-    if (!($names | Where-Object { Test-ChatModel $_ })) { throw 'unsupportedChat' }
     if (!($names -match '^(附加文件|Attach files?)$')) { throw 'unknown' }
     $send = @($buttons | Where-Object { $_.Current.Name -match '^(发送|Send|Send message)$' })
     if ($send.Count -ne 1) { throw 'unknown' }
+    if (!(Find-ModelSelector $buttons $send[0])) { throw 'unsupportedChat' }
     if ($Expected -eq 'prepare') {
         Assert-Window
         return $send[0]
